@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>UTA STUDIO - Milestone 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 上部：トランスポート＆精密メーター -->
+    <header class="top-bar">
+      <div class="status-row">
+        <span class="app-title">UTA STUDIO <small>M1</small></span>
+        <span id="statusBadge" class="badge">待機中</span>
+        <span id="timerDisplay" class="timer">00:00.0</span>
+      </div>
+
+      <!-- 精密レベルメーター -->
+      <div class="meter-box" id="meterBox" title="タップでピークをリセット">
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill"></div>
+          <div id="meterPeakBar" class="meter-peak-bar"></div>
+          <div class="meter-mark mark-18" title="-18dBFS"></div>
+          <div class="meter-mark mark-6" title="-6dBFS"></div>
+        </div>
+        <div class="meter-readout">
+          <span>-18dB基準</span>
+          <span id="dbValue">-∞ dB</span>
+          <span id="peakValue">PEAK: -∞ dB</span>
+          <span id="clipIndicator" class="clip-off">CLIP</span>
+        </div>
+      </div>
+
+      <!-- トランスポートボタン -->
+      <div class="transport-row">
+        <button id="btnRecord" class="btn btn-rec" disabled>● 録音</button>
+        <button id="btnStop" class="btn btn-stop" disabled>■ 停止</button>
+        <button id="btnPlay" class="btn btn-play" disabled>▶ 再生</button>
+      </div>
+    </header>
+
+    <!-- 中央：作業メインエリア -->
+    <main class="main-area">
+      <!-- タブ1: REC -->
+      <section id="tab-rec" class="tab-panel active">
+        <div class="card">
+          <h2>1. マイク接続（加工全OFF）</h2>
+          <p class="desc">USB-Cマイクを挿してから「マイク起動」を押してください。</p>
+          <button id="btnInitMic" class="btn btn-primary full-width">マイク起動 / 権限許可</button>
+
+          <label class="field-label" for="micSelect">使用マイク選択</label>
+          <select id="micSelect" class="select-input" disabled>
+            <option value="">-- マイク未接続 --</option>
+          </select>
+
+          <div class="spec-grid">
+            <div class="spec-item"><span>サンプルレート</span><strong id="srDisplay">-- Hz</strong></div>
+            <div class="spec-item"><span>録音形式</span><strong>32-bit float</strong></div>
+            <div class="spec-item"><span>スリープ防止</span><strong id="wakeDisplay">OFF</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. テスト録音ステータス</h2>
+          <p id="recInfo" class="desc">まだ録音データはありません。</p>
+          <button id="btnResetPeak" class="btn btn-sub full-width">ピーク / CLIP表示をリセット</button>
+        </div>
+      </section>
+
+      <!-- タブ2: MIX (Milestone 3で実装) -->
+      <section id="tab-mix" class="tab-panel">
+        <div class="card">
+          <h2>MIX ラック（Milestone 3で実装）</h2>
+          <p class="desc">EQ 2段・コンプ 2段・ディエッサー・リバーブをここに配置します。</p>
+        </div>
+      </section>
+
+      <!-- タブ3: FX (Milestone 4で実装) -->
+      <section id="tab-fx" class="tab-panel">
+        <div class="card">
+          <h2>FX ギミック（Milestone 4で実装）</h2>
+          <p class="desc">ピッチ補正・ケロケロ・自動ハモリ・ラジオボイス・リバースリバーブをここに配置します。</p>
+        </div>
+      </section>
+
+      <!-- タブ4: EXPORT (Milestone 3で実装) -->
+      <section id="tab-export" class="tab-panel">
+        <div class="card">
+          <h2>書き出し（Milestone 3で実装）</h2>
+          <p class="desc">24-bit/48kHz WAV書き出しとラウドネスチェックをここに配置します。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 下部：工程切り替え4タブ -->
+    <nav class="bottom-tabs">
+      <button class="tab-btn active" data-target="tab-rec">REC</button>
+      <button class="tab-btn" data-target="tab-mix">MIX</button>
+      <button class="tab-btn" data-target="tab-fx">FX</button>
+      <button class="tab-btn" data-target="tab-export">EXPORT</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+<!-- === END OF index.html === -->
